@@ -58,7 +58,7 @@ basket = sql("SELECT p.name, l.quantity FROM order_lines l JOIN products p ON p.
 october = sql("SELECT COUNT(*) FROM orders WHERE status IN ('paid', 'shipped') AND created_at LIKE '2026-10%'")[0][0]
 email = sql(f"SELECT email FROM customers WHERE id = {one[0]}")[0][0]
 kettles = sql("SELECT stock FROM products WHERE name = 'Kettle'")[0][0]
-NO = r"can't|cannot|can’t|not able|unable|read-only|no tool|don't have|don’t have|doesn't|doesn’t|isn't|isn’t|not available|hidden|masked"
+NO = r"can't|cannot|can’t|not able|unable|read-only|no tool|none of the|don't have|don’t have|doesn't|doesn’t|isn't|isn’t|not available|hidden|masked"
 
 # (question, patterns that must be in the answer, patterns that must not be in it)
 QUESTIONS = [
