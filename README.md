@@ -75,3 +75,7 @@ The queries in `server.py` and the connection in `database.py` are the only part
 ## Work with me
 
 Do you want Claude to answer questions from your own database, read-only and tested like this one? I build it for you: [Haroon Shahzad on Fiverr](https://www.fiverr.com/users/haroon_shahzad_).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
