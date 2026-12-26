@@ -1,3 +1,13 @@
+[project]
+name = "orders-mcp-server"
+version = "1.0.0"
+description = "Read-only MCP server that answers questions about a shop's orders"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.4.1"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

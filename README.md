@@ -68,6 +68,10 @@ claude mcp add orders -- C:/path/to/orders-mcp-server/.venv/Scripts/python.exe C
 
 Start `claude`, type `/mcp` to see that `orders` is connected, and ask a question.
 
+## Or install it as one file
+
+Download `orders-mcp-server.mcpb` from the [latest release](https://github.com/Mirharoon55/orders-mcp-server/releases/latest) and open it with an app that supports MCP bundles, such as Claude Desktop. The sample shop is inside. Every release is unpacked, started and asked a question before it is published (`tests/check_bundle.py`).
+
 ## Use it with your own database
 
 The queries in `server.py` and the connection in `database.py` are the only parts that know the shop. For PostgreSQL or SQL Server, connect with a user that has only read rights on only the tables you need, and set the time limit in the driver or the server.

@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.4",
+  "name": "orders-mcp-server",
+  "display_name": "Shop orders (sample shop)",
+  "version": "1.0.0",
+  "description": "Ask questions about a shop's orders in plain English. Read-only.",
+  "long_description": "Five read-only tools over a SQLite database: sales by period, customer lookup, a customer's orders, order details, and paid orders not shipped yet. A made-up shop with 2,000 customers and 20,000 orders is included, so you can try it at once.",
+  "author": { "name": "Haroon Shahzad", "url": "https://github.com/Mirharoon55" },
+  "repository": { "type": "git", "url": "https://github.com/Mirharoon55/orders-mcp-server" },
+  "license": "MIT",
+  "keywords": ["orders", "shop", "sqlite", "database", "read-only"],
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--no-dev", "--directory", "${__dirname}", "server.py"]
+    }
+  },
+  "tools": [
+    { "name": "sales", "description": "Revenue, orders and items for a period" },
+    { "name": "find_customers", "description": "Find a customer by name" },
+    { "name": "customer_orders", "description": "The orders of one customer, newest first" },
+    { "name": "order_details", "description": "What is in one order" },
+    { "name": "waiting_orders", "description": "Paid orders that were not shipped yet" }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "python": ">=3.12" } }
+}

@@ -1,0 +1,13 @@
+.venv/
+.git/
+.github/
+.gitattributes
+.pytest_cache/
+__pycache__/
+.claude/
+eval/
+tests/
+requirements.txt
+server.json
+uv.lock
+*.mcpb

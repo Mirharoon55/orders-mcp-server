@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Mirharoon55/orders-mcp-server",
+  "title": "Shop orders",
+  "description": "Ask questions about a shop's orders in plain English. Read-only, sample shop included.",
+  "version": "1.0.0",
+  "repository": { "url": "https://github.com/Mirharoon55/orders-mcp-server", "source": "github" },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Mirharoon55/orders-mcp-server/releases/download/v1.0.0/orders-mcp-server.mcpb",
+      "fileSha256": "set by the publish workflow",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

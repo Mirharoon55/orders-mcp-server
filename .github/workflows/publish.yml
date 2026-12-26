@@ -1,0 +1,71 @@
+name: Publish
+
+# A new version in server.json: test, build the one-click bundle, attach it to a GitHub release,
+# then list it in the official MCP Registry. No stored keys: GitHub signs the login (OIDC).
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the release
+      id-token: write # the login at the registry
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PUBLISHER: v1.8.43
+      BUNDLE: orders-mcp-server.mcpb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+
+      - name: The three version numbers must agree
+        run: |
+          version=$(jq -r .version server.json)
+          test "$version" = "$(jq -r .version manifest.json)"
+          grep -qx "version = \"$version\"" pyproject.toml
+          jq -r '.packages[0].identifier' server.json | grep -q "/v$version/$BUNDLE$"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Build the bundle, or take the one already released
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release download "$TAG" --pattern "$BUNDLE"
+          else
+            uv run python seed.py
+            npx -y @anthropic-ai/mcpb@2.1.2 pack . "$BUNDLE"
+          fi
+
+      - name: The unpacked bundle must answer
+        run: |
+          unzip -q "$BUNDLE" -d "$RUNNER_TEMP/bundle"
+          uv run python tests/check_bundle.py "$RUNNER_TEMP/bundle"
+
+      - name: Release
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" "$BUNDLE" --target "$GITHUB_SHA" --title "$TAG" \
+              --notes "One-click bundle for Claude Desktop, with a made-up sample shop inside. Read-only."
+
+      - name: List it in the MCP Registry
+        run: |
+          file=mcp-publisher_linux_amd64.tar.gz
+          gh release download "$PUBLISHER" --repo modelcontextprotocol/registry --pattern "$file"
+          echo "e648d3fb336d7d80e3a4b3e4cdf34fd3af0aeec7c97f5e3d31ef38ef5f59b4e1  $file" | sha256sum --check
+          tar xzf "$file" mcp-publisher
+          jq --arg sha "$(sha256sum "$BUNDLE" | cut -d' ' -f1)" '.packages[0].fileSha256 = $sha' server.json > s.tmp
+          mv s.tmp server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
